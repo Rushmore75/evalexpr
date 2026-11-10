@@ -50,7 +50,7 @@ macro_rules! int_function {
 pub fn builtin_function<NumericTypes: EvalexprNumericTypes>(
     identifier: &str,
 ) -> Option<Function<NumericTypes>> {
-    match identifier {
+    match identifier.to_lowercase().as_str() {
         // Log
         "ln" => simple_math!(ln),
         "log" => simple_math!(log, 2),
